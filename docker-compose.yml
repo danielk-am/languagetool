@@ -1,0 +1,15 @@
+# LanguageTool for the danielk.am fleet: open-source grammar checking,
+# consumed internally by lingo (LINGO_LANGUAGETOOL_URL). No public domain —
+# an unauthenticated checker stays inside the coolify docker network, where
+# this service's stable container name (languagetool-<app-uuid>) is its
+# address. Port 8010, ~1g heap; n-gram datasets deliberately not mounted
+# (roughly 8GB per language — add a volume + langtool_languageModel when
+# wanted).
+services:
+  languagetool:
+    image: erikvl87/languagetool:latest
+    environment:
+      - Java_Xms=512m
+      - Java_Xmx=1g
+    mem_limit: 2g
+    restart: unless-stopped
